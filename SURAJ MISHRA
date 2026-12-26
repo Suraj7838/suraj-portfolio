@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suraj Mishra · MIS Executive</title>
+<meta name="description" content="Suraj Mishra, MIS Executive with 7+ years in reporting, dashboards and Google Workspace automation, based in New Delhi.">
+<style>
+  :root{
+    --bg:#0b0d1a; --fg:#e8eaf6; --mut:#9aa0c3; --card:#151a2e; --line:#262c48;
+    --acc:#8b6cff; --acc2:#22d3ee;
+  }
+  :root.light{
+    --bg:#f6f7fb; --fg:#14162b; --mut:#5b6080; --card:#ffffff; --line:#dfe2ef;
+    --acc:#6d4aff; --acc2:#0a8fa3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--fg); line-height:1.6;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    transition:background .3s,color .3s;
+  }
+  a{color:inherit;text-decoration:none}
+  button,input,textarea{font:inherit}
+  .wrap{padding-left:6vw;padding-right:6vw}
+  section{padding:72px 6vw;border-top:1px solid var(--line)}
+  .eyebrow{color:var(--acc2);font-weight:700;letter-spacing:1.5px;font-size:14px;text-transform:uppercase}
+  h2{font-size:40px;margin:10px 0 24px;font-weight:800;line-height:1.15}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    transition:transform .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--acc)}
+  .btn{
+    cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);
+    border-radius:999px;padding:8px 16px;transition:filter .2s,transform .2s,background .2s,color .2s;
+  }
+  .btn:hover{filter:brightness(1.12)}
+  .btn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+  .btn-primary{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px 24px;font-weight:700;cursor:pointer}
+  .btn-ghost{border:1px solid var(--line);padding:14px 24px;border-radius:12px;font-weight:700}
+  .navlink{transition:color .2s}
+  .navlink:hover{color:var(--acc2)}
+  .fade{animation:rise .7s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+  .reveal.in{opacity:1;transform:none}
+  .field{
+    background:var(--card);color:var(--fg);border:1px solid var(--line);
+    border-radius:12px;padding:14px 16px;font-size:16px;width:100%;
+  }
+  .field:focus{outline:2px solid var(--acc);outline-offset:1px}
+  #nav{
+    position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+    padding:16px 6vw;background:var(--bg);border-bottom:1px solid var(--line);
+  }
+  .brand{font-weight:800;font-size:18px}
+  .brand span{color:var(--acc)}
+  .nav-links{display:flex;gap:24px;font-size:15px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center;padding:96px 6vw 72px}
+  .hero h1{font-size:64px;line-height:1.05;margin:14px 0 18px;font-weight:800}
+  .hero .lead{font-size:20px;color:var(--mut);margin:0 0 14px;max-width:620px}
+  .role{font-size:22px;font-weight:700;height:34px;margin-bottom:30px}
+  .role .r{color:var(--acc2);transition:opacity .4s}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .id-card{padding:32px}
+  .id-top{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+  .avatar{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:22px}
+  .id-list{display:grid;gap:12px;font-size:16px}
+  .id-list .open{color:var(--acc2);font-weight:700}
+  .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px}
+  .stages{display:grid;gap:12px}
+  .stage{text-align:left;border-radius:14px;padding:18px 20px;display:flex;gap:16px;align-items:center;font-size:17px}
+  .num{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;background:var(--line);color:var(--fg);flex-shrink:0}
+  .stage.on .num{background:rgba(255,255,255,.22);color:#fff}
+  .detail{padding:36px;min-height:220px}
+  .detail h3{font-size:28px;margin:10px 0 12px}
+  .detail p{color:var(--mut);font-size:18px;margin:0}
+  .chip-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+  .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .project{padding:26px;display:flex;flex-direction:column;gap:14px}
+  .bar{height:6px;width:56px;border-radius:6px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+  .project h3{font-size:21px;margin:0}
+  .project p{color:var(--mut);margin:0;font-size:16px}
+  .project .tags{margin-top:auto;color:var(--acc2);font-size:14px;font-weight:600}
+  .project.hide{display:none}
+  .skills{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .timeline{display:grid;gap:18px;border-left:2px solid var(--line);padding-left:28px}
+  .tl{position:relative}
+  .tl::before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+  .tl .when{color:var(--mut);font-size:14px}
+  .tl .co{font-weight:800;font-size:20px}
+  .tl .role-t{color:var(--mut);font-size:16px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--mut);font-size:15px}
+  .stat .big{font-size:36px;font-weight:800;color:var(--acc2);line-height:1.1;margin-bottom:6px}
+  .bul{margin:12px 0 0;padding-left:20px;color:var(--mut);font-size:16px;display:grid;gap:6px}
+  .tl{padding-bottom:4px}
+  .edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .edu .card{padding:22px}
+  .edu h3{margin:0 0 6px;font-size:18px}
+  .edu p{margin:0;color:var(--mut);font-size:15px}
+  a.inline{color:var(--acc2);font-weight:700}
+  .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+  .form{display:grid;gap:14px}
+  .msg{color:var(--acc2);font-size:15px;min-height:22px;margin:0}
+  footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 6vw;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+  #fab{
+    position:fixed;right:22px;bottom:22px;background:var(--acc);color:#fff;
+    padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);
+    transition:transform .2s;
+  }
+  #fab:hover{transform:translateY(-3px)}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .fade,.reveal,.card,.btn,#fab{animation:none;transition:none;transform:none}
+    .reveal{opacity:1}
+  }
+  @media (max-width:820px){
+    .hero,.grid2,.contact,.projects,.edu{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .hero h1{font-size:44px}
+    .nav-links{display:none}
+    h2{font-size:30px}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="brand" href="#home">Suraj<span>.</span>Mishra</a>
+  <div class="nav-links">
+    <a class="navlink" href="#about">About</a>
+    <a class="navlink" href="#skills">Skills</a>
+    <a class="navlink" href="#how">How I automate</a>
+    <a class="navlink" href="#projects">Projects</a>
+    <a class="navlink" href="#experience">Experience</a>
+    <a class="navlink" href="#education">Education</a>
+    <a class="navlink" href="#contact">Contact</a>
+  </div>
+  <button class="btn" id="themeBtn" aria-label="Switch colour theme">Light mode</button>
+</nav>
+
+<header id="home" class="hero fade">
+  <div>
+    <div class="eyebrow">New Delhi, India</div>
+    <h1>Hi, I'm Suraj Mishra.</h1>
+    <p class="lead">I turn daily office work into simple systems that run on their own, using Google Workspace and AI tools.</p>
+    <div class="role"><span style="color:var(--mut)">Currently: </span><span class="r" id="roleText">MIS Executive</span></div>
+    <div class="btns">
+      <a class="btn-primary" href="#projects">See my work</a>
+      <a class="btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="card id-card">
+    <div class="id-top">
+      <div class="avatar">SM</div>
+      <div>
+        <div style="font-weight:800;font-size:20px">Suraj Mishra</div>
+        <div style="color:var(--mut);font-size:15px">MIS Executive · 7+ years</div>
+      </div>
+    </div>
+    <div class="id-list">
+      <div>✦ Google Workspace automation</div>
+      <div>✦ AI tools for productivity</div>
+      <div>✦ Executive support and MIS reporting</div>
+      <div class="open">● Open to new roles</div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="eyebrow reveal">About</div>
+  <h2 class="reveal">Executive support, with the systems behind it.</h2>
+  <p class="reveal" style="max-width:760px;color:var(--mut);font-size:18px">Senior MIS professional with 7+ years building reporting systems, dashboards and data-governance frameworks across logistics, healthcare, retail and manufacturing. Expert in Google Workspace, Advanced Excel and Apps Script, with SQL and AI-assisted reporting skills. Seeking a stable, long-term MIS role, open to pan-India locations.</p>
+  <div class="stats reveal">
+    <div class="stat"><div class="big">7+</div><div>years in MIS and data management</div></div>
+    <div class="stat"><div class="big">35%</div><div>faster reporting turnaround at Meena Bazaar</div></div>
+    <div class="stat"><div class="big">50%</div><div>less manual effort after PCCS automation</div></div>
+    <div class="stat"><div class="big">30%</div><div>less data lag at Liviano Lighting</div></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="eyebrow reveal">Skills</div>
+  <h2 class="reveal">Click a skill to see related work.</h2>
+  <div class="skills" id="skillRow"></div>
+</section>
+
+<section id="how">
+  <div class="eyebrow reveal">How I automate</div>
+  <h2 class="reveal">Pick a stage of the workflow.</h2>
+  <div class="grid2">
+    <div class="stages" id="stages"></div>
+    <div class="card detail" id="detail">
+      <div class="eyebrow" id="stageNum"></div>
+      <h3 id="stageTitle"></h3>
+      <p id="stageText"></p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="eyebrow reveal">Projects</div>
+  <h2 class="reveal">Tools I have built.</h2>
+  <div class="chip-row" id="filterRow"></div>
+  <div class="projects" id="projectGrid"></div>
+</section>
+
+<section id="experience">
+  <div class="eyebrow reveal">Experience</div>
+  <h2 class="reveal">Where I have worked.</h2>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<section id="education">
+  <div class="eyebrow reveal">Education &amp; certifications</div>
+  <h2 class="reveal">Formal training.</h2>
+  <div class="edu">
+    <div class="card reveal"><h3>BCA, Computer Applications</h3><p>IGNOU</p></div>
+    <div class="card reveal"><h3>GNIIT, Software Engineering</h3><p>NIIT</p></div>
+    <div class="card reveal"><h3>CCC Certification</h3><p>NIELIT</p></div>
+    <div class="card reveal"><h3>12th (2013) and 10th (2011)</h3><p>CBSE Delhi Board</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <div>
+      <div class="eyebrow reveal">Contact</div>
+      <h2 class="reveal">Let's talk.</h2>
+      <p class="reveal" style="color:var(--mut);font-size:18px">Send a note and it opens in your email app, addressed to <span id="emailShow"></span>.</p>
+      <p class="reveal" style="color:var(--mut);font-size:16px">WhatsApp: <a class="inline" href="https://wa.me/917011209359?text=Hi%20Suraj%2C%20I%20found%20your%20portfolio" target="_blank" rel="noopener">+91 70112 09359</a></p>
+      <p class="reveal" style="color:var(--mut);font-size:16px">LinkedIn: <a class="inline" href="https://linkedin.com/in/surajmishra7011" target="_blank" rel="noopener">linkedin.com/in/surajmishra7011</a></p>
+    </div>
+    <form class="form" id="contactForm">
+      <input class="field" id="cName" placeholder="Your name" aria-label="Your name" required>
+      <input class="field" id="cEmail" type="email" placeholder="Your email" aria-label="Your email" required>
+      <textarea class="field" id="cMsg" rows="5" placeholder="Your message" aria-label="Message" required></textarea>
+      <button class="btn-primary" type="submit" style="justify-self:start">Send message</button>
+      <p class="msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Suraj Mishra. All rights reserved.</span>
+  <a class="navlink" href="#home">Back to top ↑</a>
+</footer>
+
+<a id="fab" href="#contact">Let's talk</a>
+
+<script>
+(function () {
+  // ----- CONFIG: replace with his real address -----
+  var EMAIL = 'surajmishra.mishra00@gmail.com';
+
+  // ----- DATA -----
+  var ROLES = ['MIS Executive', 'Google Workspace automation', 'AI-assisted reporting'];
+
+  var PROJECTS = [
+    { title: 'HR Hiring-to-Confirmation Tracker', tags: ['Apps Script', 'Web app'],
+      desc: 'A Google Apps Script web app that follows each candidate from hiring to confirmation, with a task tracker and a chatbot.' },
+    { title: 'Inventory Management System (IMS)', tags: ['Web app'],
+      desc: 'A browser-based inventory system covering scope, dataset and core stock-tracking features.' },
+    { title: 'Department Task Tracker', tags: ['Apps Script', 'Email alerts'],
+      desc: 'A department and doer task tracker built as a Google Apps Script web app, with email alerts.' }
+  ];
+
+  var STEPS = [
+    { t: 'Capture', d: 'Data enters through a Google Form or a sheet row, so the same information is never typed twice.' },
+    { t: 'Check', d: 'Apps Script validates each entry and routes the task to the right owner.' },
+    { t: 'Notify', d: 'Email alerts and a simple chatbot tell people what is pending, without anyone chasing them.' },
+    { t: 'Report', d: 'Sheet summaries show the status at a glance, so management does not wait for a manual update.' }
+  ];
+
+  var SKILLS = [
+    { l: 'Google Apps Script', f: 'Apps Script' },
+    { l: 'JavaScript', f: 'Web app' },
+    { l: 'Email alerts & triggers', f: 'Email alerts' },
+    { l: 'Google Sheets', f: 'All' },
+    { l: 'Advanced Excel & Macros', f: 'All' },
+    { l: 'SQL', f: 'All' },
+    { l: 'AI tools (ChatGPT, Gemini, Claude)', f: 'All' },
+    { l: 'MIS & KPI dashboards', f: 'All' },
+    { l: 'Data governance & SOPs', f: 'All' }
+  ];
+
+  var FILTERS = ['All', 'Apps Script', 'Web app', 'Email alerts'];
+
+  var EXP = [
+    { when: 'Oct 2026 – Dec 2026', co: 'Win Medicare Pvt. Ltd. (Healthcare)', r: 'MIS Executive', bullets: [
+      'Prepared MIS reports and dashboards for management and coordinated data across departments',
+      'Supported senior management with meetings, correspondence and follow-ups'] },
+    { when: 'Aug 2025 – Oct 2026', co: 'PCCS Logistics Pvt. Ltd.', r: 'MIS Executive', bullets: [
+      'Owned end-to-end MIS architecture, including FMS, checklists and leadership dashboards',
+      'Automated reports and workflows with Apps Script and JavaScript, cutting manual effort by 50%',
+      'Delivered AI-assisted executive summaries and business insights using ChatGPT and Gemini',
+      'Defined KPIs, enforced data governance and SOPs, and coordinated with directors, department heads and field teams'] },
+    { when: 'Nov 2022 – Oct 2024', co: 'Meena Bazaar (Multi-location Retail)', r: 'Data Management Executive', bullets: [
+      'Managed CRM datasets and executive MIS reporting across 15+ retail locations',
+      'Re-engineered the reporting cycle, reducing turnaround time by 35%',
+      'Built Google Forms pipelines with automated response-to-dashboard workflows',
+      'Led Essential SFA app implementation, trained users and built field-activity reports',
+      'Coordinated multi-location sales meetings, action items and compliance logs'] },
+    { when: 'May 2020 – Oct 2022', co: 'Liviano Lighting Systems Pvt. Ltd.', r: 'Data Management Executive', bullets: [
+      'Designed leadership dashboards and Excel models using Pivot Tables, lookups and conditional formulas',
+      'Created Google Forms and FMS reporting pipelines, reducing data lag by 30%',
+      'Monitored task compliance, escalated bottlenecks and coordinated office staff, field teams and vendors'] },
+    { when: 'Feb 2018 – Jan 2020', co: 'Easy Source HR Solutions, BSES Rajdhani Power Ltd.', r: 'Junior Associate – IT (MIS & Reporting)', bullets: [
+      'Published daily, weekly and monthly MIS reports on internal servers, coordinating with field teams',
+      'Extracted and structured data for management analysis using predefined SQL queries',
+      'Developed Excel Macros saving 2+ hours of manual effort daily'] }
+  ];
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  // ----- THEME -----
+  var themeBtn = $('themeBtn');
+  function applyTheme(light) {
+    document.documentElement.classList.toggle('light', light);
+    themeBtn.textContent = light ? 'Dark mode' : 'Light mode';
+    try { localStorage.setItem('sm-theme', light ? 'light' : 'dark'); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('sm-theme'); } catch (e) {}
+  applyTheme(saved === 'light');
+  themeBtn.addEventListener('click', function () {
+    applyTheme(!document.documentElement.classList.contains('light'));
+  });
+
+  // ----- ROTATING ROLE -----
+  var roleEl = $('roleText');
+  var roleIdx = 0;
+  if (!reduceMotion) {
+    setInterval(function () {
+      roleEl.style.opacity = 0;
+      setTimeout(function () {
+        roleIdx = (roleIdx + 1) % ROLES.length;
+        roleEl.textContent = ROLES[roleIdx];
+        roleEl.style.opacity = 1;
+      }, 400);
+    }, 2600);
+  }
+
+  // ----- SKILLS -> FILTER PROJECTS -----
+  var filterRowEl = $('filterRow');
+  var grid = $('projectGrid');
+  var currentFilter = 'All';
+
+  function setFilter(f) {
+    currentFilter = f;
+    Array.prototype.forEach.call(filterRowEl.children, function (b) {
+      b.classList.toggle('on', b.dataset.f === f);
+    });
+    Array.prototype.forEach.call(grid.children, function (card) {
+      var tags = card.dataset.tags.split('|');
+      card.classList.toggle('hide', !(f === 'All' || tags.indexOf(f) >= 0));
+    });
+  }
+
+  FILTERS.forEach(function (f) {
+    var b = el('button', 'btn', f);
+    b.dataset.f = f;
+    b.addEventListener('click', function () { setFilter(f); });
+    filterRowEl.appendChild(b);
+  });
+
+  PROJECTS.forEach(function (p) {
+    var card = el('article', 'card project reveal');
+    card.dataset.tags = p.tags.join('|');
+    card.appendChild(el('div', 'bar'));
+    card.appendChild(el('h3', null, p.title));
+    card.appendChild(el('p', null, p.desc));
+    card.appendChild(el('div', 'tags', p.tags.join(' · ')));
+    grid.appendChild(card);
+  });
+
+  var skillRow = $('skillRow');
+  SKILLS.forEach(function (k) {
+    var b = el('button', 'btn', k.l);
+    b.addEventListener('click', function () {
+      setFilter(k.f);
+      document.getElementById('projects').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    skillRow.appendChild(b);
+  });
+
+  // ----- WORKFLOW EXPLORER -----
+  var stagesEl = $('stages');
+  function showStage(i) {
+    var s = STEPS[i];
+    $('stageNum').textContent = 'Stage ' + (i + 1) + ' of ' + STEPS.length;
+    $('stageTitle').textContent = s.t;
+    $('stageText').textContent = s.d;
+    Array.prototype.forEach.call(stagesEl.children, function (b, j) {
+      b.classList.toggle('on', j === i);
+      b.classList.toggle('btn', true);
+      b.classList.toggle('on', j === i);
+    });
+  }
+  STEPS.forEach(function (s, i) {
+    var b = el('button', 'btn stage');
+    b.appendChild(el('span', 'num', String(i + 1)));
+    b.appendChild(el('span', null, s.t));
+    b.style.fontWeight = '700';
+    b.addEventListener('click', function () { showStage(i); });
+    stagesEl.appendChild(b);
+  });
+  showStage(0);
+
+  // ----- EXPERIENCE -----
+  var tl = $('timeline');
+  EXP.forEach(function (x) {
+    var d = el('div', 'tl');
+    d.appendChild(el('div', 'when', x.when));
+    d.appendChild(el('div', 'co', x.co));
+    d.appendChild(el('div', 'role-t', x.r));
+    var ul = el('ul', 'bul');
+    x.bullets.forEach(function (b) { ul.appendChild(el('li', null, b)); });
+    d.appendChild(ul);
+    tl.appendChild(d);
+  });
+
+  // ----- CONTACT FORM -----
+  $('emailShow').textContent = EMAIL;
+  $('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('cName').value.trim();
+    var from = $('cEmail').value.trim();
+    var msg = $('cMsg').value.trim();
+    var subject = encodeURIComponent('Website enquiry from ' + name);
+    var body = encodeURIComponent(msg + '\n\n' + name + ' <' + from + '>');
+    window.location.href = 'mailto:' + EMAIL + '?subject=' + subject + '&body=' + body;
+    $('formMsg').textContent = 'Opening your email app…';
+  });
+
+  // ----- SCROLL REVEAL -----
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(function (r) { io.observe(r); });
+  } else {
+    reveals.forEach(function (r) { r.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
