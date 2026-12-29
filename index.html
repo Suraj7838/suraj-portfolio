@@ -142,6 +142,17 @@
     transition:transform .2s;
   }
   #fab:hover{transform:translateY(-3px)}
+  .chat-open{position:fixed;left:22px;bottom:22px;background:var(--acc2);color:#06121a;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .chat{position:fixed;left:22px;bottom:80px;width:min(360px,92vw);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:20;display:flex;flex-direction:column;overflow:hidden}
+  .chat[hidden]{display:none}
+  .chat-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .chat-head button{background:none;border:0;color:var(--fg);font-size:22px;cursor:pointer}
+  .chat-log{padding:14px;height:260px;overflow:auto;display:grid;gap:10px;align-content:start}
+  .chat-log .bot,.chat-log .me{padding:10px 12px;border-radius:12px;font-size:15px;max-width:85%}
+  .chat-log .bot{background:var(--bg);border:1px solid var(--line)}
+  .chat-log .me{background:var(--acc);color:#fff;justify-self:end}
+  .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+  .chat-form .field{padding:10px 12px}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .fade,.reveal,.card,.btn,#fab{animation:none;transition:none;transform:none}
@@ -273,6 +284,16 @@
 </footer>
 
 <a id="fab" href="https://forms.gle/ZbLNzStoubtpDa8K6" target="_blank" rel="noopener">Let's talk</a>
+
+<button class="chat-open" id="chatOpen" type="button">Ask AI</button>
+<div class="chat" id="chatBox" hidden>
+  <div class="chat-head"><strong>Ask Suraj's assistant</strong><button id="chatClose" type="button" aria-label="Close chat">×</button></div>
+  <div class="chat-log" id="chatLog"><div class="bot">Hi! Ask me about Suraj's services, projects or experience.</div></div>
+  <form class="chat-form" id="chatForm">
+    <input class="field" id="chatIn" placeholder="Type a question…" maxlength="300" aria-label="Your question">
+    <button class="btn-primary" type="submit">Ask</button>
+  </form>
+</div>
 
 <script>
 (function () {
@@ -463,6 +484,52 @@
     x.bullets.forEach(function (b) { ul.appendChild(el('li', null, b)); });
     d.appendChild(ul);
     tl.appendChild(d);
+  });
+
+  // ----- AI CHATBOT (answers come from the Apps Script backend, JSONP) -----
+  // Paste the same Apps Script Web app URL here as before, between the quotes.
+  var CHAT_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+  var chatBox = $('chatBox');
+  var chatLog = $('chatLog');
+  function addMsg(cls, text) {
+    var d = el('div', cls, text);
+    chatLog.appendChild(d);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    return d;
+  }
+  function askBot(q, done) {
+    var name = 'smBot' + Date.now();
+    var script = document.createElement('script');
+    window[name] = function (data) {
+      delete window[name];
+      script.remove();
+      done(data && data.answer ? data.answer : 'Sorry, no answer. Please use the contact form.');
+    };
+    script.onerror = function () {
+      delete window[name];
+      script.remove();
+      done('Could not reach the assistant. Please use the contact form.');
+    };
+    script.src = CHAT_URL + '?q=' + encodeURIComponent(q) + '&callback=' + name;
+    document.body.appendChild(script);
+  }
+  $('chatOpen').addEventListener('click', function () {
+    chatBox.hidden = false;
+    $('chatIn').focus();
+  });
+  $('chatClose').addEventListener('click', function () { chatBox.hidden = true; });
+  $('chatForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = $('chatIn').value.trim();
+    if (!q) return;
+    $('chatIn').value = '';
+    addMsg('me', q);
+    if (CHAT_URL.indexOf('PASTE_') === 0) {
+      addMsg('bot', 'The assistant is not connected yet. Please use the contact form.');
+      return;
+    }
+    var thinking = addMsg('bot', '…');
+    askBot(q, function (answer) { thinking.textContent = answer; chatLog.scrollTop = chatLog.scrollHeight; });
   });
 
   // ----- SCROLL REVEAL -----
