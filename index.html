@@ -234,7 +234,6 @@
   <div class="contact">
     <div>
       <div class="eyebrow reveal">Contact</div>
-      <h2 class="reveal">Let's talk.</h2>
       <h2 class="reveal" style="margin-top:6px">Tell me your <span style="color:var(--acc2);font-style:italic">work problem.</span></h2>
       <p class="reveal" style="color:var(--mut);font-size:18px">Tell me what takes too much time. The first call is free.</p>
       <div class="btns reveal" style="margin:24px 0 12px">
@@ -452,98 +451,7 @@
 
   // ----- CONTACT FORM -----
   // Paste the Apps Script web app URL here (see the setup steps).
-  var QUERY_URL = '// Contact form backend for the portfolio: saves each query to a Google Sheet,
-// emails Suraj, and sends the visitor a reply if they gave an email address.
-
-const OWNER_EMAIL = 'surajmishra.mishra00@gmail.com';
-const OWNER_NAME = 'Suraj Mishra';
-const SHEET_NAME = 'Queries';
-const HEADERS = ['Received', 'Name', 'Phone', 'Work problem', 'Email', 'Status'];
-
-// Creates the spreadsheet on first use and remembers its ID, so no manual setup is needed.
-function getSheet_() {
-  const props = PropertiesService.getScriptProperties();
-  const id = props.getProperty('SHEET_ID');
-  let ss = id ? SpreadsheetApp.openById(id) : null;
-  if (!ss) {
-    ss = SpreadsheetApp.create('Portfolio Queries');
-    props.setProperty('SHEET_ID', ss.getId());
-    Logger.log('Queries sheet: ' + ss.getUrl());
-  }
-  let sh = ss.getSheetByName(SHEET_NAME);
-  if (!sh) {
-    sh = ss.getSheets()[0];
-    sh.setName(SHEET_NAME);
-    sh.appendRow(HEADERS);
-    sh.setFrozenRows(1);
-  }
-  return sh;
-}
-
-function clean_(value, max) {
-  return String(value == null ? '' : value).trim().slice(0, max);
-}
-
-function json_(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-// Opening the web app URL in a browser shows this, so you can confirm it is live.
-function doGet() {
-  return ContentService.createTextOutput('Query endpoint is running.');
-}
-
-// Called by the website form.
-function doPost(e) {
-  try {
-    const data = JSON.parse(e.postData.contents);
-    if (data.website) return json_({ ok: true }); // honeypot: bots fill this hidden field
-
-    const name = clean_(data.name, 100);
-    const phone = clean_(data.phone, 20);
-    const work = clean_(data.work, 1000);
-    const email = clean_(data.email, 120);
-
-    if (!name || !phone) return json_({ ok: false, error: 'Name and phone are required' });
-    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      return json_({ ok: false, error: 'Email looks invalid' });
-    }
-
-    getSheet_().appendRow([new Date(), name, phone, work, email, 'New']);
-    sendOwnerAlert_(name, phone, work, email);
-    if (email) sendVisitorReply_(name, email);
-    return json_({ ok: true });
-  } catch (err) {
-    return json_({ ok: false, error: 'Server error' });
-  }
-}
-
-function sendOwnerAlert_(name, phone, work, email) {
-  const options = {
-    to: OWNER_EMAIL,
-    subject: 'New query from ' + name,
-    body: 'Name: ' + name + '\n' +
-          'Phone / WhatsApp: ' + phone + '\n' +
-          'Email: ' + (email || 'not given') + '\n\n' +
-          'Work problem:\n' + (work || 'not given') + '\n\n' +
-          'The row is in the "' + SHEET_NAME + '" sheet.'
-  };
-  if (email) options.replyTo = email; // replying to this email goes straight to the visitor
-  MailApp.sendEmail(options);
-}
-
-function sendVisitorReply_(name, email) {
-  MailApp.sendEmail({
-    to: email,
-    subject: 'Thanks for reaching out, ' + name,
-    body: 'Hi ' + name + ',\n\n' +
-          'Thanks for getting in touch. I have received your message and will reach out to you soon.\n\n' +
-          'Regards,\n' + OWNER_NAME,
-    name: OWNER_NAME,
-    replyTo: OWNER_EMAIL
-  });
-}';
+  var QUERY_URL = 'https://script.google.com/macros/s/XXXXXXXX/exec';
   $('contactForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = $('formMsg');
