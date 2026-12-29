@@ -104,6 +104,11 @@
   a.inline{color:var(--acc2);font-weight:700}
   .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
   .form{display:grid;gap:14px}
+  .lbl{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin:6px 0 -6px}
+  .phone{display:flex}
+  .phone .cc{display:flex;align-items:center;padding:0 14px;background:var(--card);border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;font-weight:700}
+  .phone .field{border-radius:0 12px 12px 0}
+  textarea.field{resize:vertical}
   .msg{color:var(--acc2);font-size:15px;min-height:22px;margin:0}
   footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 6vw;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
   #fab{
@@ -230,15 +235,30 @@
     <div>
       <div class="eyebrow reveal">Contact</div>
       <h2 class="reveal">Let's talk.</h2>
-      <p class="reveal" style="color:var(--mut);font-size:18px">Send a note and it opens in your email app, addressed to <span id="emailShow"></span>.</p>
-      <p class="reveal" style="color:var(--mut);font-size:16px">WhatsApp: <a class="inline" href="https://wa.me/917011209359?text=Hi%20Suraj%2C%20I%20found%20your%20portfolio" target="_blank" rel="noopener">+91 70112 09359</a></p>
-      <p class="reveal" style="color:var(--mut);font-size:16px">LinkedIn: <a class="inline" href="https://linkedin.com/in/surajmishra7011" target="_blank" rel="noopener">linkedin.com/in/surajmishra7011</a></p>
+      <h2 class="reveal" style="margin-top:6px">Tell me your <span style="color:var(--acc2);font-style:italic">work problem.</span></h2>
+      <p class="reveal" style="color:var(--mut);font-size:18px">Tell me what takes too much time. The first call is free.</p>
+      <div class="btns reveal" style="margin:24px 0 12px">
+        <a class="btn-primary" href="https://wa.me/917011209359?text=Hi%20Suraj%2C%20I%20found%20your%20portfolio" target="_blank" rel="noopener">WhatsApp me</a>
+        <a class="btn-ghost" href="tel:+917011209359">Call +91 70112 09359</a>
+      </div>
+      <p class="reveal" style="color:var(--mut);font-size:15px">I usually reply within a few hours on WhatsApp.</p>
+      <p class="reveal" style="color:var(--mut);font-size:15px">LinkedIn: <a class="inline" href="https://linkedin.com/in/surajmishra7011" target="_blank" rel="noopener">linkedin.com/in/surajmishra7011</a></p>
     </div>
-    <form class="form" id="contactForm">
-      <input class="field" id="cName" placeholder="Your name" aria-label="Your name" required>
-      <input class="field" id="cEmail" type="email" placeholder="Your email" aria-label="Your email" required>
-      <textarea class="field" id="cMsg" rows="5" placeholder="Your message" aria-label="Message" required></textarea>
-      <button class="btn-primary" type="submit" style="justify-self:start">Send message</button>
+    <form class="form" id="contactForm" novalidate>
+      <p class="reveal" style="margin:0;font-size:18px;font-weight:700">Or leave your number and I will call you:</p>
+      <label class="lbl" for="cName">Your name</label>
+      <input class="field" id="cName" placeholder="e.g. Rahul Sharma" autocomplete="name">
+      <label class="lbl" for="cPhone">Phone / WhatsApp number</label>
+      <div class="phone">
+        <span class="cc">+91</span>
+        <input class="field" id="cPhone" type="tel" inputmode="tel" placeholder="98765 43210" autocomplete="tel">
+      </div>
+      <label class="lbl" for="cWork">What work takes too much time? (optional)</label>
+      <textarea class="field" id="cWork" rows="4" placeholder="For example: Every evening we collect sales numbers from 5 shops on WhatsApp and type them into Excel…"></textarea>
+      <label class="lbl" for="cEmail">Email (optional)</label>
+      <input class="field" id="cEmail" type="email" placeholder="you@company.com" autocomplete="email">
+      <input type="text" id="cWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button class="btn-primary" type="submit" id="sendBtn" style="width:100%;padding:16px">Send</button>
       <p class="msg" id="formMsg" role="status"></p>
     </form>
   </div>
@@ -260,12 +280,12 @@
   var ROLES = ['MIS Executive', 'Google Workspace automation', 'AI-assisted reporting'];
 
   var PROJECTS = [
-    { title: 'HR Hiring-to-Confirmation Tracker', tags: ['Apps Script', 'Web app'],
-      desc: 'A Google Apps Script web app that follows each candidate from hiring to confirmation, with a task tracker and a chatbot.' },
-    { title: 'Inventory Management System (IMS)', tags: ['Web app'],
-      desc: 'A browser-based inventory system covering scope, dataset and core stock-tracking features.' },
-    { title: 'Department Task Tracker', tags: ['Apps Script', 'Email alerts'],
-      desc: 'A department and doer task tracker built as a Google Apps Script web app, with email alerts.' }
+    { title: 'HR Hiring-to-Confirmation Tracker (Google Web App)', tags: ['Apps Script', 'Web app'],
+      desc: 'A Google Apps Script web app that tracks each candidate from hiring to confirmation, with a built-in task tracker and a chatbot for quick status checks.' },
+    { title: 'Inventory Management System (Google Sheets Web App)', tags: ['Web app'],
+      desc: 'A web app built on Google Sheets for inventory, covering scope, dataset and core stock-tracking features.' },
+    { title: 'Department Task Tracker (Google Web App)', tags: ['Apps Script', 'Email alerts'],
+      desc: 'A Google Apps Script web app for department and doer tasks, with automatic email alerts to keep work on track.' }
   ];
 
   var STEPS = [
@@ -431,16 +451,44 @@
   });
 
   // ----- CONTACT FORM -----
-  $('emailShow').textContent = EMAIL;
+  // Paste the Apps Script web app URL here (see the setup steps).
+  var QUERY_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
   $('contactForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var name = $('cName').value.trim();
-    var from = $('cEmail').value.trim();
-    var msg = $('cMsg').value.trim();
-    var subject = encodeURIComponent('Website enquiry from ' + name);
-    var body = encodeURIComponent(msg + '\n\n' + name + ' <' + from + '>');
-    window.location.href = 'mailto:' + EMAIL + '?subject=' + subject + '&body=' + body;
-    $('formMsg').textContent = 'Opening your email app…';
+    var msg = $('formMsg');
+    var btn = $('sendBtn');
+    var payload = {
+      name: $('cName').value.trim(),
+      phone: $('cPhone').value.trim(),
+      work: $('cWork').value.trim(),
+      email: $('cEmail').value.trim(),
+      website: $('cWebsite').value
+    };
+    if (!payload.name || !payload.phone) {
+      msg.textContent = 'Please add your name and phone number.';
+      return;
+    }
+    if (QUERY_URL.indexOf('PASTE_') === 0) {
+      msg.textContent = 'The form is not connected yet. Please use WhatsApp for now.';
+      return;
+    }
+    btn.disabled = true;
+    msg.textContent = 'Sending…';
+    // Apps Script cannot send CORS headers, so the browser cannot read the reply.
+    // The request still reaches the script, and the sheet row confirms it.
+    fetch(QUERY_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function () {
+      msg.textContent = 'Thanks! Your message is in. I will reach out soon.';
+      $('contactForm').reset();
+    }).catch(function () {
+      msg.textContent = 'Could not send. Please try WhatsApp instead.';
+    }).then(function () {
+      btn.disabled = false;
+    });
   });
 
   // ----- SCROLL REVEAL -----
