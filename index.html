@@ -142,6 +142,17 @@
     transition:transform .2s;
   }
   #fab:hover{transform:translateY(-3px)}
+  .chat-open{position:fixed;left:22px;bottom:22px;background:var(--acc2);color:#06121a;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .chat{position:fixed;left:22px;bottom:80px;width:min(360px,92vw);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:20;display:flex;flex-direction:column;overflow:hidden}
+  .chat[hidden]{display:none}
+  .chat-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .chat-head button{background:none;border:0;color:var(--fg);font-size:22px;cursor:pointer}
+  .chat-log{padding:14px;height:260px;overflow:auto;display:grid;gap:10px;align-content:start}
+  .chat-log .bot,.chat-log .me{padding:10px 12px;border-radius:12px;font-size:15px;max-width:85%}
+  .chat-log .bot{background:var(--bg);border:1px solid var(--line)}
+  .chat-log .me{background:var(--acc);color:#fff;justify-self:end}
+  .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+  .chat-form .field{padding:10px 12px}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .fade,.reveal,.card,.btn,#fab{animation:none;transition:none;transform:none}
@@ -168,7 +179,7 @@
     <a class="navlink" href="#projects">Projects</a>
     <a class="navlink" href="#experience">Experience</a>
     <a class="navlink" href="#education">Education</a>
-    <a class="navlink" href="#contact">Contact</a>
+    <a class="navlink" href="https://forms.gle/ZbLNzStoubtpDa8K6" target="_blank" rel="noopener">Contact</a>
   </div>
   <button class="btn" id="themeBtn" aria-label="Switch colour theme">Light mode</button>
 </nav>
@@ -181,7 +192,7 @@
     <div class="role"><span style="color:var(--mut)">Currently: </span><span class="r" id="roleText">MIS Executive</span></div>
     <div class="btns">
       <a class="btn-primary" href="#projects">See my work</a>
-      <a class="btn-ghost" href="#contact">Get in touch</a>
+      <a class="btn-ghost" href="https://forms.gle/ZbLNzStoubtpDa8K6" target="_blank" rel="noopener">Get in touch</a>
     </div>
   </div>
   <div class="card id-card">
@@ -267,45 +278,22 @@
   </div>
 </section>
 
-<section id="contact">
-  <div class="contact">
-    <div>
-      <div class="eyebrow reveal">Contact</div>
-      <h2 class="reveal" style="margin-top:6px">Tell me your <span style="color:var(--acc2);font-style:italic">work problem.</span></h2>
-      <p class="reveal" style="color:var(--mut);font-size:18px">Tell me what takes too much time. The first call is free.</p>
-      <div class="btns reveal" style="margin:24px 0 12px">
-        <a class="btn-primary" href="https://wa.me/917011209359?text=Hi%20Suraj%2C%20I%20found%20your%20portfolio" target="_blank" rel="noopener">WhatsApp me</a>
-        <a class="btn-ghost" href="tel:+917011209359">Call +91 70112 09359</a>
-      </div>
-      <p class="reveal" style="color:var(--mut);font-size:15px">I usually reply within a few hours on WhatsApp.</p>
-      <p class="reveal" style="color:var(--mut);font-size:15px">LinkedIn: <a class="inline" href="https://linkedin.com/in/surajmishra7011" target="_blank" rel="noopener">linkedin.com/in/surajmishra7011</a></p>
-    </div>
-    <form class="form" id="contactForm" novalidate>
-      <p class="reveal" style="margin:0;font-size:18px;font-weight:700">Or leave your number and I will call you:</p>
-      <label class="lbl" for="cName">Your name</label>
-      <input class="field" id="cName" placeholder="e.g. Rahul Sharma" autocomplete="name">
-      <label class="lbl" for="cPhone">Phone / WhatsApp number</label>
-      <div class="phone">
-        <span class="cc">+91</span>
-        <input class="field" id="cPhone" type="tel" inputmode="tel" placeholder="98765 43210" autocomplete="tel">
-      </div>
-      <label class="lbl" for="cWork">What work takes too much time? (optional)</label>
-      <textarea class="field" id="cWork" rows="4" placeholder="For example: Every evening we collect sales numbers from 5 shops on WhatsApp and type them into Excel…"></textarea>
-      <label class="lbl" for="cEmail">Email (optional)</label>
-      <input class="field" id="cEmail" type="email" placeholder="you@company.com" autocomplete="email">
-      <input type="text" id="cWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-      <button class="btn-primary" type="submit" id="sendBtn" style="width:100%;padding:16px">Send</button>
-      <p class="msg" id="formMsg" role="status"></p>
-    </form>
-  </div>
-</section>
-
 <footer>
   <span>© 2026 Suraj Mishra. All rights reserved.</span>
   <a class="navlink" href="#home">Back to top ↑</a>
 </footer>
 
-<a id="fab" href="#contact">Let's talk</a>
+<a id="fab" href="https://forms.gle/ZbLNzStoubtpDa8K6" target="_blank" rel="noopener">Let's talk</a>
+
+<button class="chat-open" id="chatOpen" type="button">Ask AI</button>
+<div class="chat" id="chatBox" hidden>
+  <div class="chat-head"><strong>Ask Suraj's assistant</strong><button id="chatClose" type="button" aria-label="Close chat">×</button></div>
+  <div class="chat-log" id="chatLog"><div class="bot">Hi! Ask me about Suraj's services, projects or experience.</div></div>
+  <form class="chat-form" id="chatForm">
+    <input class="field" id="chatIn" placeholder="Type a question…" maxlength="300" aria-label="Your question">
+    <button class="btn-primary" type="submit">Ask</button>
+  </form>
+</div>
 
 <script>
 (function () {
@@ -498,45 +486,50 @@
     tl.appendChild(d);
   });
 
-  // ----- CONTACT FORM -----
-  // Paste the Apps Script web app URL here (see the setup steps).
-  var QUERY_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
-  $('contactForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var msg = $('formMsg');
-    var btn = $('sendBtn');
-    var payload = {
-      name: $('cName').value.trim(),
-      phone: $('cPhone').value.trim(),
-      work: $('cWork').value.trim(),
-      email: $('cEmail').value.trim(),
-      website: $('cWebsite').value
+  // ----- AI CHATBOT (answers come from the Apps Script backend, JSONP) -----
+  // Paste the same Apps Script Web app URL here as before, between the quotes.
+  var CHAT_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+  var chatBox = $('chatBox');
+  var chatLog = $('chatLog');
+  function addMsg(cls, text) {
+    var d = el('div', cls, text);
+    chatLog.appendChild(d);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    return d;
+  }
+  function askBot(q, done) {
+    var name = 'smBot' + Date.now();
+    var script = document.createElement('script');
+    window[name] = function (data) {
+      delete window[name];
+      script.remove();
+      done(data && data.answer ? data.answer : 'Sorry, no answer. Please use the contact form.');
     };
-    if (!payload.name || !payload.phone) {
-      msg.textContent = 'Please add your name and phone number.';
+    script.onerror = function () {
+      delete window[name];
+      script.remove();
+      done('Could not reach the assistant. Please use the contact form.');
+    };
+    script.src = CHAT_URL + '?q=' + encodeURIComponent(q) + '&callback=' + name;
+    document.body.appendChild(script);
+  }
+  $('chatOpen').addEventListener('click', function () {
+    chatBox.hidden = false;
+    $('chatIn').focus();
+  });
+  $('chatClose').addEventListener('click', function () { chatBox.hidden = true; });
+  $('chatForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = $('chatIn').value.trim();
+    if (!q) return;
+    $('chatIn').value = '';
+    addMsg('me', q);
+    if (CHAT_URL.indexOf('PASTE_') === 0) {
+      addMsg('bot', 'The assistant is not connected yet. Please use the contact form.');
       return;
     }
-    if (QUERY_URL.indexOf('PASTE_') === 0) {
-      msg.textContent = 'The form is not connected yet. Please use WhatsApp for now.';
-      return;
-    }
-    btn.disabled = true;
-    msg.textContent = 'Sending…';
-    // Apps Script cannot send CORS headers, so the browser cannot read the reply.
-    // The request still reaches the script, and the sheet row confirms it.
-    fetch(QUERY_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    }).then(function () {
-      msg.textContent = 'Thanks! Your message is in. I will reach out soon.';
-      $('contactForm').reset();
-    }).catch(function () {
-      msg.textContent = 'Could not send. Please try WhatsApp instead.';
-    }).then(function () {
-      btn.disabled = false;
-    });
+    var thinking = addMsg('bot', '…');
+    askBot(q, function (answer) { thinking.textContent = answer; chatLog.scrollTop = chatLog.scrollHeight; });
   });
 
   // ----- SCROLL REVEAL -----
